@@ -1,0 +1,33 @@
+# EXAMPLE domain pack — Home Cooking Scout (illustrative)
+# A clearly hypothetical, non-tech domain — shows the same shape works for any topic.
+
+domain:
+  name: "home-cooking-scout"
+  promise: "A practical radar for home cooks: techniques, tools, and recipes that actually work — not algorithm-bait food content."
+  audience: "home cooks, food enthusiasts, and kitchen tinkerers who want signal over noise"
+  not_for: "restaurant-industry gossip, influencer drama, clickbait '10 hacks' listicles"
+  tone: "warm, clear, useful, no hype"
+  language: "en"
+
+channel:
+  platform: "telegram"
+  handle_or_url: "@homecooking_scout"
+  channel_policy: "publish only material a home cook could use this week; skip trend-chasing"
+  cadence: "as-it-happens for standout techniques and tools; longreads for deep dives"
+
+scope:
+  in_domain_examples:
+    - "a tested technique that meaningfully improves a common dish (with the method, not just a claim)"
+    - "a genuinely useful piece of kitchen equipment, with why it earns its space"
+    - "a well-sourced explainer on an ingredient: how it behaves and how to use it"
+  off_domain_examples:
+    - "celebrity-chef gossip with no cooking takeaway"
+    - "a sponsored 'best blender' roundup with no testing"
+  high_stakes_topics:
+    - "food-safety claims (require an authoritative source)"
+    - "health / nutrition claims (require evidence, not folklore)"
+
+taxonomy:
+  topic_buckets: [technique, equipment, ingredients, recipes, food-science]
+  content_shapes: [short-announcement, longform-article, file-only-note]
+  categories: [technique, review, explainer, recipe, deep-dive]

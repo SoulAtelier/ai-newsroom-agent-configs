@@ -1,0 +1,35 @@
+# EXAMPLE domain pack — fully worked (hypothetical)
+# Use this as a model for a complete, filled-in brief.
+
+domain:
+  name: "cybersecurity-scout"
+  promise: "A practical radar for threats, tools, and incidents that matter to product teams — not generic security headlines."
+  audience: "security engineers, product engineers, technical founders"
+  not_for: "consumer scare stories, vendor marketing, vague 'AI will hack everything' predictions"
+  tone: "fast, clear, useful, no hype"
+  language: "en"
+
+channel:
+  platform: "telegram"
+  handle_or_url: "@cybersec_scout"
+  channel_policy: "publish only material with operational value for a team shipping software"
+  cadence: "as-it-happens for active incidents and major releases; weekly digest for the rest"
+
+scope:
+  in_domain_examples:
+    - "a new critical CVE in a widely used dependency"
+    - "a practical write-up of a supply-chain attack technique"
+    - "a major cloud provider changing a security default"
+  off_domain_examples:
+    - "general data-breach news with no technical or defensive detail"
+    - "a vendor webinar announcement"
+    - "stock-market reaction to a breach"
+  high_stakes_topics:
+    - "security incidents (require a primary source or vendor advisory)"
+    - "regulatory / legal claims"
+    - "benchmark or 'most secure' claims"
+
+taxonomy:
+  topic_buckets: [vulnerability-research, threat-intel, cloud-security, appsec, supply-chain]
+  content_shapes: [short-announcement, longform-article, file-only-note]
+  categories: [release, incident, tutorial, benchmark, research-paper, advisory]

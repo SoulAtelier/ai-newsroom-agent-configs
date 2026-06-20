@@ -1,0 +1,40 @@
+# PUBLISHING_GUARDS — fail-closed checks before anything reaches the public surface
+# Principle: if unsure the output is real, in-domain, readable, and publishable -> hold/recapture, never publish.
+
+# Hard blocks: never produce a post from these. Send to recapture or drop.
+block_if:
+  - capture_http_status >= 400
+  - body_too_short                 # below your minimum word/char threshold
+  - model_apology_instead_of_article
+  - repeated_phrases               # degraded LLM output
+  - unreadable_encoding            # mojibake, CJK leakage in a non-CJK channel
+  - empty_or_shell_page
+  - off_domain
+
+# Require a human decision before publishing.
+require_human_review_if:
+  - legal_or_regulatory_claim
+  - medical_claim
+  - financial_claim
+  - security_incident
+  - claim_without_primary_source
+
+# Translation/editing guards (run before draft creation AND before outbound delivery).
+translation_guard:
+  - language_leakage               # wrong language fragments
+  - missing_body_after_translation
+  - reasoning_artifacts            # model "thinking" leaked into output
+  - length_collapse                # translated text suspiciously shorter than source
+
+# Final gate, immediately before delivery.
+outbound_guard:
+  - check_publishable: "re-validate the fully assembled post as a product surface, not because an earlier step passed"
+
+thresholds:
+  # The reference runtime gates the longform path on a minimum REAL body length in
+  # characters (MIN_REAL_BODY_CHARS). It also rejects capture stubs below a much
+  # smaller floor before classification. Tune both to your own language and topic.
+  min_body_chars: 800              # longform "real body" floor (reference value)
+  capture_stub_floor_chars: 200    # below this, the capture is treated as a broken stub
+  min_body_words: 120              # optional word-based equivalent (~800 chars); the
+                                   # reference runtime gates on characters, not words

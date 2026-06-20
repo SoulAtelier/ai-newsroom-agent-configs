@@ -1,0 +1,35 @@
+# TRIAGE_RULES — how to classify a candidate and what to do with it
+# The four axes are independent. Do not collapse them into one label.
+
+taxonomy:
+  domain_fit: [in_domain, adjacent, off_domain, general_noise]
+  topic_buckets: []        # your domain's buckets, e.g. [release, tools, research, incidents, regulation]
+  content_shapes: [short-announcement, longform-article, file-only-note]
+  categories: [release, tutorial, benchmark, paper, case-study, opinion, incident]
+
+# Map a classified candidate to exactly one action.
+actions:
+  publish:    "important, fresh, in_domain, passes guards"
+  file_only:  "useful for the knowledge base but too narrow / not channel-worthy"
+  hold:       "high-stakes claim without a primary source, or unclear fit"
+  recapture:  "broken capture (404, thin body, unreadable)"
+  drop:       "off_domain, general_noise, recycled, or marketing"
+
+# Concrete examples make the rules learnable. Fill at least 2 per outcome.
+# These are sanitized from a real deployment — adapt to your domain.
+examples:
+  publish:
+    - "a Claude Code / Codex release with a concrete capability change, from the vendor's own changelog (primary source)"
+    - "an agent-systems or RAG write-up with a working example a reader could reuse"
+  file_only:
+    - "a vendor API doc that is a useful reference but not worth a public post (Route H -> notes/<topic_bucket>/<vendor>.md)"
+    - "a narrow configuration detail that belongs in the knowledge base, not the feed"
+  hold:
+    - "a benchmark or 'best model' claim with only a secondary source — wait for the primary"
+    - "an item whose domain fit is genuinely unclear (could belong to two adjacent domains)"
+  recapture:
+    - "a 404 or paywalled page (HTTP >= 400) — retry capture, do not publish the error page"
+    - "a translation that came back with repeated phrases or wrong-script fragments — re-run, never ship"
+  drop:
+    - "a generic 'top 10 AI tools' listicle, or recycled news with no new engineering detail"
+    - "broad 'AI will change everything' commentary with no dev angle (general-ai -> dropped before translation, cost-gate)"

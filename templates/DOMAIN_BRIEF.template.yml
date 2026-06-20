@@ -1,0 +1,24 @@
+# DOMAIN_BRIEF — the portable identity of your scout
+# Fill this first. Everything else (sources, triage, guards) follows from it.
+
+domain:
+  name: ""                 # short slug, e.g. "cybersecurity-scout"
+  promise: ""              # one sentence: what this channel notices, and the value it gives
+                           # weak:   "Cybersecurity news."
+                           # strong: "A practical radar for threats, tools, and incidents that matter to product teams."
+  audience: ""             # who reads this and what work they do
+  not_for: ""              # explicit anti-audience / out-of-scope, so the agent knows what to ignore
+  tone: "fast, clear, useful, no hype"
+  language: ""             # output language, e.g. "en" or "ru"
+
+channel:
+  platform: ""             # telegram | newsletter | website | other
+  handle_or_url: ""        # @handle or URL
+  channel_policy: ""       # what earns a public post, e.g. "publish only material with operational value"
+  cadence: ""              # e.g. "as-it-happens for releases, weekly digest otherwise"
+
+# Boundaries the agent must respect. Keep these tight — they are the first guardrail.
+scope:
+  in_domain_examples: []   # 3-5 concrete examples of clearly in-domain material
+  off_domain_examples: []  # 3-5 examples that look related but must be dropped
+  high_stakes_topics: []   # topics that always require a primary source (e.g. incidents, legal, benchmarks)

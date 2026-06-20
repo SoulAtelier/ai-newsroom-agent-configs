@@ -1,0 +1,34 @@
+# EXAMPLE domain pack — Strength Training Scout (illustrative)
+# A clearly hypothetical, non-tech domain — a high-noise topic where filtering is the whole point.
+
+domain:
+  name: "strength-training-scout"
+  promise: "A practical radar for strength training: methods, research, and equipment that hold up — filtering out fitness-influencer noise."
+  audience: "lifters and coaches who want evidence-based training signal, not hype"
+  not_for: "supplement marketing, 'one weird trick' content, transformation ads"
+  tone: "clear, evidence-first, no hype"
+  language: "en"
+
+channel:
+  platform: "telegram"
+  handle_or_url: "@strength_scout"
+  channel_policy: "publish only material with a method or evidence a lifter could apply; drop hype"
+  cadence: "as-it-happens for notable studies and gear; longreads for programming"
+
+scope:
+  in_domain_examples:
+    - "a well-designed study with a practical training takeaway (linked to the paper, not a summary-of-a-summary)"
+    - "a programming method explained clearly enough to apply"
+    - "a piece of equipment that genuinely changes how someone trains"
+  off_domain_examples:
+    - "a supplement ad dressed up as advice"
+    - "a 'shocking transformation' post with no method"
+  high_stakes_topics:
+    - "injury / rehab claims (require a qualified source)"
+    - "research claims (require the primary study)"
+    - "supplement / 'best program' claims (require evidence)"
+
+taxonomy:
+  topic_buckets: [programming, technique, research, equipment, recovery]
+  content_shapes: [short-announcement, longform-article, file-only-note]
+  categories: [study, method, review, explainer, deep-dive]

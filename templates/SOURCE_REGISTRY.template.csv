@@ -1,0 +1,12 @@
+source_name,url,class,domain_fit,format,notes
+# class: primary | secondary | discovery | reject
+# primary = source of truth; secondary = context; discovery = leads only; reject = never use
+# Sample rows: a few real public sources to show the shape; replace with your own.
+# Never list a private/reference channel here — that is supply strategy, keep it out of a public repo.
+Anthropic News,https://www.anthropic.com/news,primary,in_domain,html,official releases + research
+OpenAI Blog,https://openai.com/blog,primary,in_domain,html,official announcements + API changes
+Example Vendor Docs,https://docs.example.com,primary,in_domain,html,changelog + API reference
+Practitioner Newsletter,https://example.substack.com,secondary,in_domain,rss,expert commentary; context not proof
+GitHub Trending,https://github.com/trending,discovery,adjacent,html,leads not proof
+Example Forum,https://forum.example.com,discovery,adjacent,html,signal only; verify before publishing
+Generic SEO Aggregator,https://seo-news.example,reject,general_noise,html,recycled summaries; drop on sight
